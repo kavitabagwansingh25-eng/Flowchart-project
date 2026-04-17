@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flowchart project</title>
+
+    <style>
+        body {
+            font-family: Arial;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .box {
+            border: 2px solid black;
+            padding: 15px 25px;
+            text-align: center;
+        }
+        
+        .start, .stop {
+            border-radius: 40px;
+            background: aquamarine;
+        }
+
+        .input, .output {
+            background-color: #f8cece;
+        }
+
+        .decision {
+            width: 80px;
+            height: 80px;
+            transform: rotate(50deg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #e0bbf5;
+        }
+
+        .decision span {
+            transform: rotate(-45deg);
+        }
+
+        .active {
+            background-color: rgb(231, 182, 89);
+        }
+
+        .arrow {
+            font-size: 20px;
+            color: black;
+        }
+
+</style>
+
+</head>
+<body>
+    <div class="container">
+        <h1> Flowchart </h1>
+        <div id="step1" class="box start active"> <button onclick="startApp()"> Start </button> </div>
+        <div class="arrow">↓</div>
+        <div id="step2" class="box input"> <input type="number" id="marks" disabled placeholder="Input"></div>
+        <div class="arrow">↓</div> <br>
+        <div id="step3" class="box decision"><span>Marks ≥ 33?</span></div> <br>
+        <div class="arrow">↓</div>
+        <div id="step3" class="box output">Output  <br>  <span id="msg"> - </span> </div>
+        <div class="arrow">↓</div>
+        <div id="step4" class="box stop "> <button> Stop </button> </div>
+
+        <button id="nextBtn"  onclick="nextStep()">Next →</button> </button>
+    </div>
+
+    
+
+    <script>
+        let step = 1;
+
+        function nextStep() {
+            if (step == 0) {
+                document.getElementById("step1").classList.add("active");
+            }
+            else if (step == 1){
+                document.getElementById("step1").classList.remove("active")
+                document.getElementById("step2").classList.add("active");
+                document.getElementById("marks").disabled = false;
+                step++;
+            }
+            else if (step === 2) {
+                let marks = Number(document.getElementById("marks").value);
+
+                if (!marks) {
+                    alert("Enter marks first!");
+                    return;
+                }
+                document.getElementById("step2").classList.remove("active");
+                document.getElementById("step3").classList.add("active");
+                step++;
+            }
+            else if (step === 3) {
+                let marks = Number(document.getElementById("marks").value);
+
+                document.getElementById("step3").classList.remove("active");
+                document.getElementById("step4").classList.add("active");
+
+                if (marks >= 80) {
+                    document.getElementById("msg").innerText = "Grade A 🎉";
+                }
+                else if (marks >= 60) {
+                    document.getElementById("msg").innerText = "Grade B 🎉";
+                }
+                else if (marks >= 33) {
+                    document.getElementById("msg").innerText = "PASS 🙂";
+                }
+                else {
+                    document.getElementById("msg").innerText = "FAIL ❌";
+                }
+
+                step++;
+               }
+
+           else if (step === 4) {
+                document.getElementById("step4").classList.remove("active");
+                document.getElementById("step5").classList.add("active");
+                step++;
+            }
+    
+        }
+    </script>
+
+</body>
+</html>
